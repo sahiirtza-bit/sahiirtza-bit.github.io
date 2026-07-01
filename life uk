@@ -1,0 +1,212 @@
+let currentQuestion=0;
+let score=0;
+let selected=[];
+
+function startQuiz(){
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("quconst questions=[
+{
+  question:"Where is Big Ben located?",
+  options:[
+    "Buckingham Palace",
+    "Tower of London",
+    "The Houses of Parliament",
+    "Trafalgar Square"
+  ],body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f5f7fa;
+  margin:0;
+}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life in the UK Practice</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>🇬🇧 Life in the UK Test Practice</h1>
+<p>Chapter 1 Practice</p>
+</header>
+<div class="container">
+<div id="home">
+<h2>Welcome</h2>
+<p>Practice Chapter 1</p>
+<button onclick="startQuiz()">Start Quiz</button>
+</div>
+<div id="quiz" class="hidden">
+<div class="top">
+<h3 id="questionNumber"></h3>
+<div class="progress">
+<div id="progressBar"></div>
+</div>
+</div>
+<h2 id="question"></h2>
+<div id="answers"></div>
+<div class="buttons">
+<button onclick="previousQuestion()">Previous</button>
+<button onclick="nextQuestion()">Next</button>
+</div>
+</div>
+<div id="result" class="hidden">
+<h2>Quiz Finished</h2>
+<h1 id="score"></h1>
+<button onclick="location.reload()">Try Again</button>
+</div>
+</div>
+<script src="questions.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
+
+header{
+  background:#003087;
+  color:white;
+  padding:20px;
+  text-align:center;
+}
+.container{
+  max-width:800px;
+  margin:auto;
+  padding:20px;
+}
+.hidden{
+  display:none;
+}
+button{
+  padding:15px;
+  margin:10px;
+  cursor:pointer;
+  border:none;
+  border-radius:8px;
+  background:#0057d9;
+  color:white;
+  font-size:18px;
+}
+button:hover{
+  background:#003087;
+}
+.answer{
+  display:block;
+  width:100%;
+  margin:10px 0;
+  background:white;
+  color:black;
+  border:2px solid #ddd;
+  text-align:left;
+}
+.answer.selected{
+  background:#0057d9;
+  color:white;
+  border-color:#0057d9;
+}
+.progress{
+  width:100%;
+  height:20px;
+  background:#ddd;
+  border-radius:10px;
+  margin:20px 0;
+}
+#progressBar{
+  height:20px;
+  width:0;
+  background:green;
+  border-radius:10px;
+  transition:width 0.3s ease;
+}
+#result{
+  text-align:center;
+}
+
+  answer:2
+},
+{
+  question:"Who is the patron Saint of Scotland?",
+  options:[
+    "St George",
+    "St David",
+    "St Andrew",
+    "St Patrick"
+  ],
+  answer:2
+},
+{
+  question:"What is the minimum age to serve on a jury?",
+  options:[
+    "16",
+    "18",
+    "21",
+    "25"
+  ],
+  answer:1
+},
+{
+  question:"Where is the UK located?",
+  options:[
+    "North West Europe",
+    "South East Europe",
+    "North East Europe",
+    "South West Europe"
+  ],
+  answer:0
+}
+];
+iz").classList.remove("hidden");
+  showQuestion();
+}
+
+function showQuestion(){
+  const q=questions[currentQuestion];
+  document.getElementById("question").innerHTML=q.question;
+  document.getElementById("questionNumber").innerHTML=
+    `Question ${currentQuestion+1} of ${questions.length}`;
+
+  const answers=document.getElementById("answers");
+  answers.innerHTML="";
+
+  q.options.forEach((option,index)=>{
+    const btn=document.createElement("button");
+    btn.className="answer";
+    btn.innerHTML=option;
+    if(selected[currentQuestion]==index)
+      btn.classList.add("selected");
+    btn.onclick=()=>{
+      selected[currentQuestion]=index;
+      showQuestion();
+    }
+    answers.appendChild(btn);
+  });
+
+  document.getElementById("progressBar").style.width=
+    ((currentQuestion+1)/questions.length)*100+"%";
+}
+
+function nextQuestion(){
+  if(currentQuestion<questions.length-1){
+    currentQuestion++;
+    showQuestion();
+  }
+  else{
+    finishQuiz();
+  }
+}
+
+function previousQuestion(){
+  if(currentQuestion>0){
+    currentQuestion--;
+    showQuestion();
+  }
+}
+
+function finishQuiz(){
+  score=0;
+  questions.forEach((q,index)=>{
+    if(selected[index]==q.answer)
+      score++;
+  });
+  document.getElementById("quiz").classList.add("hidden");
+  document.getElementById("result").classList.remove("hidden");
+  document.getElementById("score").innerHTML=
+    `${score} / ${questions.length}`;
+}
